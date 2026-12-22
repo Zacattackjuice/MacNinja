@@ -1,0 +1,133 @@
+name: PureMac
+options:
+  bundleIdPrefix: com.macninja
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "16.4"
+  createIntermediateGroups: true
+  defaultConfig: Release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    ARCHS: "arm64 x86_64"
+    ONLY_ACTIVE_ARCH: "NO"
+    CODE_SIGN_IDENTITY: "Apple Development"
+    CODE_SIGN_STYLE: "Automatic"
+    DEVELOPMENT_TEAM: "H3WXHVTP97"
+    CODE_SIGN_ENTITLEMENTS: "PureMac/PureMac.entitlements"
+    INFOPLIST_FILE: "PureMac/Info.plist"
+    PRODUCT_BUNDLE_IDENTIFIER: "com.macninja.app"
+    MARKETING_VERSION: "3.6.0"
+    CURRENT_PROJECT_VERSION: "38"
+    GENERATE_INFOPLIST_FILE: "NO"
+    ASSETCATALOG_COMPILER_APPICON_NAME: "AppIcon"
+    COMBINE_HIDPI_IMAGES: "YES"
+
+targets:
+  # Untouched upstream PureFence sources (MIT, pinned submodule in
+  # Vendor/PureFence) compiled as a separate static library so upstream's
+  # `AppConstants` and friends can never collide with MacNinja's own types.
+  # Update: git -C Vendor/PureFence fetch && git -C Vendor/PureFence checkout <tag>
+  #         (see docs/MACNINJA-RESKIN.md → Web Connections).
+  PureFenceCore:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: Vendor/PureFence/Sources/Shared/Models.swift
+      - path: Vendor/PureFence/Sources/Shared/RuleMatcher.swift
+      - path: Vendor/PureFence/Sources/Shared/RuleStore.swift
+      - path: Vendor/PureFence/Sources/Shared/Logger.swift
+      - path: Vendor/PureFence/Sources/Helper/NetMonitor.swift
+      - path: Vendor/PureFence/Sources/Helper/BlocklistManager.swift
+      - path: PureFenceBridge/PureFenceCoreBridge.swift
+    dependencies:
+      - sdk: libsqlite3.tbd
+    settings:
+      base:
+        PRODUCT_NAME: PureFenceCore
+        PRODUCT_MODULE_NAME: PureFenceCore
+        DEFINES_MODULE: "YES"
+        SKIP_INSTALL: "YES"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        SWIFT_STRICT_CONCURRENCY: minimal
+        ENABLE_HARDENED_RUNTIME: "NO"
+
+  PureMac:
+    type: application
+    platform: macOS
+    sources:
+      - PureMac
+    dependencies:
+      - target: PureFenceCore
+      - sdk: libsqlite3.tbd
+    settings:
+      base:
+        PRODUCT_NAME: MacNinja
+        # MacNinja fork: keep the upstream module name so @testable imports
+        # (and any future upstream tests) merge without renames. Only the
+        # product/binary name changed.
+        PRODUCT_MODULE_NAME: PureMac
+        SWIFT_EMIT_LOC_STRINGS: "YES"
+        # Bridges Apple's private Unified Asset Framework runtime (adapted
+        # from RemoveMacAI, MIT) into Swift for Apple Intelligence removal.
+        SWIFT_OBJC_BRIDGING_HEADER: PureMac/AppleIntelligenceBridge/MacNinja-Bridging-Header.h
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+      configs:
+        Debug:
+          CODE_SIGNING_ALLOWED: "NO"
+          CODE_SIGNING_REQUIRED: "NO"
+          ENABLE_TESTABILITY: "YES"
+
+  PureMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - PureMacTests
+    dependencies:
+      - target: PureMac
+    settings:
+      base:
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        PRODUCT_NAME: PureMacTests
+        PRODUCT_MODULE_NAME: PureMacTests
+        # MacNinja fork: PRODUCT_NAME differs from the target name, so pin
+        # the test host to the renamed product (XcodeGen defaults to
+        # PureMac.app here, which no longer exists).
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/MacNinja.app/Contents/MacOS/MacNinja"
+        OTHER_LDFLAGS: "$(inherited) -Wl,-undefined,dynamic_lookup"
+
+  PureMacUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - PureMacUITests
+    dependencies:
+      - target: PureMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macninja.ui-tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        INFOPLIST_FILE: ""
+        CODE_SIGN_ENTITLEMENTS: ""
+
+schemes:
+  PureMac:
+    build:
+      targets:
+        PureMac: all
+        PureMacTests: [test]
+    test:
+      targets:
+        - name: PureMacTests
+  PureMacUI:
+    build:
+      targets:
+        PureMac: all
+        PureMacUITests: [test]
+    test:
+      targets:
+        - name: PureMacUITests

@@ -1,0 +1,8 @@
+/* macOS permission prompts */
+"NSAppleEventsUsageDescription" = "MacNinja использует Apple Events для взаимодействия с Finder при показе файлов.";
+"NSDesktopFolderUsageDescription" = "MacNinja требуется доступ к папке «Рабочий стол», чтобы находить мусорные и остаточные файлы.";
+"NSDocumentsFolderUsageDescription" = "MacNinja требуется доступ к папке «Документы», чтобы находить мусорные и остаточные файлы.";
+"NSDownloadsFolderUsageDescription" = "MacNinja требуется доступ к папке «Загрузки», чтобы находить мусорные и остаточные файлы.";
+"NSRemovableVolumesUsageDescription" = "MacNinja требуется доступ к съёмным томам для поиска мусорных файлов.";
+"NSSystemAdministrationUsageDescription" = "MacNinja требуются права администратора, чтобы полностью очищать кэши и удалять приложения.";
+"NSHumanReadableCopyright" = "© 2026. Лицензия MIT.";

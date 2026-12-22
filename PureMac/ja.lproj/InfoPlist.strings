@@ -1,0 +1,8 @@
+/* macOS permission prompts */
+"NSAppleEventsUsageDescription" = "MacNinjaは、ファイルを表示する際にFinderと連携するためにApple Eventsを使用します。";
+"NSDesktopFolderUsageDescription" = "MacNinjaは、ジャンクファイルや孤立ファイルを見つけるためにデスクトップへのアクセスを必要とします。";
+"NSDocumentsFolderUsageDescription" = "MacNinjaは、ジャンクファイルや孤立ファイルを見つけるために書類フォルダへのアクセスを必要とします。";
+"NSDownloadsFolderUsageDescription" = "MacNinjaは、ジャンクファイルや孤立ファイルを見つけるためにダウンロードフォルダへのアクセスを必要とします。";
+"NSRemovableVolumesUsageDescription" = "MacNinjaは、ジャンクファイルをスキャンするためにリムーバブルボリュームへのアクセスを必要とします。";
+"NSSystemAdministrationUsageDescription" = "MacNinjaは、キャッシュをクリーンアップしアプリを完全にアンインストールするためにシステム管理へのアクセスを必要とします。";
+"NSHumanReadableCopyright" = "Copyright 2026. MIT License.";

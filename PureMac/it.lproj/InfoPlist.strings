@@ -1,0 +1,8 @@
+/* Richieste di permesso di macOS */
+"NSAppleEventsUsageDescription" = "MacNinja usa gli eventi Apple per interagire con il Finder quando mostra i file.";
+"NSDesktopFolderUsageDescription" = "MacNinja richiede l'accesso alla Scrivania per trovare file inutili e residui.";
+"NSDocumentsFolderUsageDescription" = "MacNinja richiede l'accesso ai Documenti per trovare file inutili e residui.";
+"NSDownloadsFolderUsageDescription" = "MacNinja richiede l'accesso ai Download per trovare file inutili e residui.";
+"NSRemovableVolumesUsageDescription" = "MacNinja richiede l'accesso ai volumi rimovibili per cercare file inutili.";
+"NSSystemAdministrationUsageDescription" = "MacNinja richiede i privilegi di amministratore per pulire le cache e disinstallare completamente le app.";
+"NSHumanReadableCopyright" = "Copyright 2026. Licenza MIT.";

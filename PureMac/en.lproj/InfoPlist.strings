@@ -1,0 +1,8 @@
+/* macOS permission prompts */
+"NSAppleEventsUsageDescription" = "MacNinja uses Apple Events to interact with Finder when revealing files.";
+"NSDesktopFolderUsageDescription" = "MacNinja needs access to your Desktop to find junk and orphaned files.";
+"NSDocumentsFolderUsageDescription" = "MacNinja needs access to your Documents to find junk and orphaned files.";
+"NSDownloadsFolderUsageDescription" = "MacNinja needs access to your Downloads to find junk and orphaned files.";
+"NSRemovableVolumesUsageDescription" = "MacNinja needs access to removable volumes to scan for junk files.";
+"NSSystemAdministrationUsageDescription" = "MacNinja needs system administration access to clean caches and uninstall apps completely.";
+"NSHumanReadableCopyright" = "Copyright 2026. MIT License.";

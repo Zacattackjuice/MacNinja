@@ -1,0 +1,199 @@
+MacNinja — Third-Party Notices, Licences & Disclaimer
+======================================================
+
+MacNinja is a free, open-source reskin/fork of PureMac. It bundles or
+adapts the open-source components listed below. Each is distributed under the
+MIT License, whose full copyright and permission notice is reproduced here as
+required. The MacNinja reskin (presentation layer, assets and documentation) is
+copyright the MacNinja contributors under the same MIT terms. The software is
+provided "AS IS", without warranty of any kind; see the Disclaimer at the end
+of this file.
+
+MacNinja is NOT affiliated with, endorsed by, or sponsored by Apple Inc.,
+PureMac, PureFence, RemoveMacAI, pared or Phosphor Icons. Apple, macOS, Apple
+Intelligence, Siri, Xcode, Safari and other Apple marks are trademarks of
+Apple Inc. All other names are the property of their respective owners.
+
+
+1. PureMac (upstream engine and app)
+------------------------------------
+Source: https://github.com/momenbasel/PureMac
+
+MIT License
+
+Copyright (c) 2026 PureMac Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
+2. PureFence (Web Connections — rule store, matcher, live monitor, blocklists)
+------------------------------------------------------------------------------
+Source: https://github.com/momenbasel/purefence
+
+MIT License
+
+Copyright (c) 2026 Moamen Basel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+3. RemoveMacAI (Apple Intelligence removal feature and UAF bridge)
+-------------------------------------------------------------------
+Source: https://github.com/omlahore/RemoveMacAI
+
+MIT License
+
+Copyright (c) 2026 omlahore
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+--- Apply-Intel adapter notes ---
+
+The Apple Intelligence asset-service bridge (UAF.h/UAF.m), model catalog and profile download-block technique are adapted from RemoveMacAI by omlahore (MIT, above) and pared by 4evy (MIT).
+
+# Third-party notices
+
+RemoveMacAI builds on [pared](https://github.com/4evy/pared) by 4evy. pared mapped the Unified Asset Framework reset operation, the model asset sets and several of the settings keys for macOS 27, and it ships a complete working tool for the same job. RemoveMacAI's asset-service interface (`Sources/UAF`), its model catalog and its download block follow that work. pared is distributed under the MIT License:
+
+
+4. pared (Apple Unified Asset Framework mapping used by RemoveMacAI)
+--------------------------------------------------------------------
+Source: https://github.com/4evy/pared
+
+MIT License
+
+Copyright (c) 2026 4evy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+5. Phosphor Icons (filled UI glyphs, subset vendored as template images)
+-------------------------------------------------------------------------
+Source: https://github.com/phosphor-icons/swift
+
+MIT License
+
+Copyright (c) 2023 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Disclaimer and Limitation of Liability
+--------------------------------------
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, MACNINJA AND ITS
+CONTRIBUTORS PROVIDE THE SOFTWARE AND ANY RELATED DOCUMENTATION "AS IS" AND
+"AS AVAILABLE", WITH ALL FAULTS AND WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT.
+YOU USE MACNINJA ENTIRELY AT YOUR OWN RISK.
+
+IN NO EVENT SHALL THE AUTHORS, COPYRIGHT HOLDERS OR CONTRIBUTORS BE LIABLE FOR
+ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE. THIS INCLUDES, WITHOUT LIMITATION, LOSS
+OF OR DAMAGE TO DATA, FILES, APPLICATIONS, SETTINGS, PROFILES, MODEL FILES,
+NETWORK ACCESS OR SYSTEM AVAILABILITY, OR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, EVEN IF ADVISED OF THE POSSIBILITY
+OF SUCH DAMAGES.
+
+Some MacNinja features make system-level changes that require your explicit
+confirmation and/or administrator authorisation:
+  * Web Connections can edit /etc/hosts, install pf rules and start the macOS
+    packet filter. Review rules before enabling protection.
+  * Apple Intelligence removal installs a configuration profile, changes
+    Apple Intelligence settings and asks Apple's asset service to delete
+    downloaded Apple Intelligence models. Turning features back on requires
+    removing the profile in System Settings; macOS downloads models again
+    when needed.
+  * Cleanup, uninstaller, leftover and cache tools can move or permanently
+    delete files. Review every selection, keep backups, and use the app's
+    confirmation and undo/put-back options where available.
+  * The app is distributed unsigned/ad-hoc without Apple notarisation. Verify
+    the SHA-256 checksum from the official release channel before installing.
+
+You are solely responsible for reviewing changes, maintaining backups, and
+ensuring that your use of the software complies with applicable laws, licences
+and organisational policies. Nothing in this notice limits rights that cannot
+be limited under applicable law.

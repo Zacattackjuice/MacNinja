@@ -1,0 +1,3 @@
+[submodule "Vendor/PureFence"]
+	path = Vendor/PureFence
+	url = https://github.com/momenbasel/purefence.git
