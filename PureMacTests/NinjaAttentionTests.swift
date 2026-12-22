@@ -260,4 +260,58 @@ final class NinjaAttentionTests: XCTestCase {
         XCTAssertFalse(process.isRunning)
         XCTAssertNotEqual(process.terminationStatus, 0)
     }
+
+    // MARK: Notification preferences
+
+    private func makeNotificationDefaults() -> (UserDefaults, String) {
+        let suite = "NinjaAttentionTests.notifications.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        return (defaults, suite)
+    }
+
+    func testNotificationPreferencesDefaultOnAndCanMuteIndividually() {
+        let (defaults, suite) = makeNotificationDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        XCTAssertEqual(NinjaNotificationKind.enabledKinds(in: defaults), Set(NinjaNotificationKind.allCases))
+        XCTAssertTrue(NinjaNotificationKind.isEnabled(.ports, defaults: defaults))
+
+        // Muting ports must not affect any other alert.
+        NinjaNotificationKind.setEnabled(.ports, false, defaults: defaults)
+        XCTAssertFalse(NinjaNotificationKind.isEnabled(.ports, defaults: defaults))
+        for kind in NinjaNotificationKind.allCases where kind != .ports {
+            XCTAssertTrue(NinjaNotificationKind.isEnabled(kind, defaults: defaults), "\(kind) should stay enabled")
+        }
+        XCTAssertEqual(
+            NinjaNotificationKind.enabledKinds(in: defaults),
+            Set(NinjaNotificationKind.allCases).subtracting([.ports])
+        )
+
+        NinjaNotificationKind.setEnabled(.ports, true, defaults: defaults)
+        XCTAssertTrue(NinjaNotificationKind.isEnabled(.ports, defaults: defaults))
+        XCTAssertEqual(NinjaNotificationKind.enabledKinds(in: defaults), Set(NinjaNotificationKind.allCases))
+    }
+
+    @MainActor
+    func testNotificationPreferencesObjectPersistsAndReloadsMute() {
+        let (defaults, suite) = makeNotificationDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let preferences = NinjaNotificationPreferences(defaults: defaults)
+        XCTAssertTrue(preferences.isEnabled(.ports))
+
+        preferences.setEnabled(.ports, false)
+        XCTAssertFalse(preferences.isEnabled(.ports))
+        XCTAssertTrue(preferences.isEnabled(.security))
+        XCTAssertFalse(NinjaNotificationKind.isEnabled(.ports, defaults: defaults))
+
+        // Another object (or relaunch) reads the persisted mute state.
+        let reloaded = NinjaNotificationPreferences(defaults: defaults)
+        XCTAssertFalse(reloaded.isEnabled(.ports))
+        XCTAssertTrue(reloaded.isEnabled(.schedule))
+
+        preferences.setEnabled(.ports, true)
+        XCTAssertTrue(preferences.isEnabled(.ports))
+    }
 }

@@ -1223,6 +1223,9 @@ final class AppState: ObservableObject {
     }
 
     private func sendNotification(message: String) {
+        // Settings → Notifications can mute all schedule alerts globally; the
+        // Schedule page's own "Notify on completion" switch still applies.
+        guard NinjaNotificationKind.isEnabled(.schedule) else { return }
         let content = UNMutableNotificationContent()
         content.title = "PureMac"
         content.body = message

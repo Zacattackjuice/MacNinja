@@ -1505,3 +1505,17 @@
 "MacNinja can alert you when an app needs security approval, a scheduled clean is due, storage reaches a milestone, memory is over 75% or a new port opens." = "MacNinja can alert you when an app needs security approval, a scheduled clean is due, storage reaches a milestone, memory is over 75% or a new port opens.";
 "Notifications are on" = "Notifications are on";
 "Notifications are off." = "Notifications are off.";
+
+/* MacNinja: Settings → Notifications */
+"Notification Types" = "Notification Types";
+"Choose which alerts MacNinja can send. Changes apply immediately." = "Choose which alerts MacNinja can send. Changes apply immediately.";
+"Security approvals" = "Security approvals";
+"Scheduled scans" = "Scheduled scans";
+"Storage milestones" = "Storage milestones";
+"High memory use" = "High memory use";
+"New ports" = "New ports";
+"An app needs approval in Privacy & Security." = "An app needs approval in Privacy & Security.";
+"A scheduled scan is due or finishes." = "A scheduled scan is due or finishes.";
+"Disk usage crosses 25%, 50%, 75% or 100%." = "Disk usage crosses 25%, 50%, 75% or 100%.";
+"Memory use rises above 75%." = "Memory use rises above 75%.";
+"A local TCP or UDP port starts listening." = "A local TCP or UDP port starts listening.";

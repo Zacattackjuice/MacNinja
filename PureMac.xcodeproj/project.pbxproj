@@ -74,6 +74,7 @@
 		6E008F5533BF24FAB0668D4A /* NinjaTrayTelemetryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCF852A1F68A2AEE6200641E /* NinjaTrayTelemetryTests.swift */; };
 		6E296DC4405F5912A76EFF68 /* ProcessResourcesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F804C73B6DD4F8619B25B5 /* ProcessResourcesView.swift */; };
 		6E72022A661CBB41331A442C /* PermissionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9DCBD97CC88D77AE8DB01A4 /* PermissionCoordinator.swift */; };
+		6EBED44D69568D7E9771C4D9 /* NinjaNotificationPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4C5158E3489C283C168DE9B /* NinjaNotificationPreferences.swift */; };
 		6FECBC13CF0F953CE4267C43 /* NinjaToolsHub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761ACC989E9C4AF67A89C33F /* NinjaToolsHub.swift */; };
 		7026A36B071FDFE87CF5B1BD /* AppleFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98831CC736A3839B67CA47D1 /* AppleFeature.swift */; };
 		72361E352B1C740A57507128 /* NinjaUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1008435581D2FCEA16C3C59 /* NinjaUpdater.swift */; };
@@ -394,6 +395,7 @@
 		DFC4A1FD7DB92C82725B4314 /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uk; path = uk.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		E145FD66AC12B97EEB825E63 /* NinjaBrand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NinjaBrand.swift; sourceTree = "<group>"; };
 		E2884173C9CBFE6A1C2B0551 /* NinjaSpeedTestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NinjaSpeedTestView.swift; sourceTree = "<group>"; };
+		E4C5158E3489C283C168DE9B /* NinjaNotificationPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NinjaNotificationPreferences.swift; sourceTree = "<group>"; };
 		E866A1541D289C69144A5E62 /* FullDiskAccessManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullDiskAccessManager.swift; sourceTree = "<group>"; };
 		ED0C4D8912DA94F81B2AEF8F /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		EDBC9DA7C5043AD9A873BA03 /* CleanupExclusions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanupExclusions.swift; sourceTree = "<group>"; };
@@ -828,6 +830,7 @@
 			isa = PBXGroup;
 			children = (
 				000F6428F6F7A956C87BB739 /* NinjaAttentionCenter.swift */,
+				E4C5158E3489C283C168DE9B /* NinjaNotificationPreferences.swift */,
 				4D422CF4B3867FFAB5F59610 /* NinjaNotificationRules.swift */,
 				58862C80938B05543CC653B0 /* NinjaNotifier.swift */,
 				C2364B0768FA31CBBA418AE6 /* NinjaSecurityAttention.swift */,
@@ -1138,6 +1141,7 @@
 				AD7EBF772D85BFFC406C5CF9 /* NinjaMascotModel.swift in Sources */,
 				E46BFC595099A7A120556C83 /* NinjaMascotView.swift in Sources */,
 				795C85D4D76884119854B2BE /* NinjaNavigation.swift in Sources */,
+				6EBED44D69568D7E9771C4D9 /* NinjaNotificationPreferences.swift in Sources */,
 				CA20787A17C702B912EE7997 /* NinjaNotificationRules.swift in Sources */,
 				648F46481E7571448624DC6B /* NinjaNotifier.swift in Sources */,
 				C7C7177CA2D7C4C75A8EB379 /* NinjaPageTitle.swift in Sources */,

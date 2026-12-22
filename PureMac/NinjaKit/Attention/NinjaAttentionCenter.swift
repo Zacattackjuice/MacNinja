@@ -139,11 +139,11 @@ final class NinjaAttentionCenter: ObservableObject {
             if let milestone = result.notify {
                 let used = ByteCountFormatter.string(fromByteCount: monitor.diskUsed, countStyle: .file)
                 let total = ByteCountFormatter.string(fromByteCount: monitor.diskTotal, countStyle: .file)
-                NinjaNotifier.post(
+                post(
+                    .storage,
                     identifier: "ninja.storage.\(milestone).\(Int(now.timeIntervalSince1970))",
                     title: "Storage is \(milestone)% full",
-                    body: "\(used) of \(total) is in use. Open MacNinja to free up space.",
-                    destination: .storage
+                    body: "\(used) of \(total) is in use. Open MacNinja to free up space."
                 )
             }
         }
@@ -164,11 +164,11 @@ final class NinjaAttentionCenter: ObservableObject {
                 let percent = Int((min(1, max(0, fraction)) * 100).rounded())
                 let used = ByteCountFormatter.string(fromByteCount: monitor.memoryUsed, countStyle: .memory)
                 let total = ByteCountFormatter.string(fromByteCount: monitor.memoryTotal, countStyle: .memory)
-                NinjaNotifier.post(
+                post(
+                    .memory,
                     identifier: "ninja.memory.\(Int(now.timeIntervalSince1970))",
                     title: "Memory is above 75%",
-                    body: "Memory is at \(percent)% (\(used) of \(total)). You can reduce memory usage in MacNinja by quitting apps using the most memory.",
-                    destination: .memory
+                    body: "Memory is at \(percent)% (\(used) of \(total)). You can reduce memory usage in MacNinja by quitting apps using the most memory."
                 )
             }
         }
@@ -183,11 +183,11 @@ final class NinjaAttentionCenter: ObservableObject {
         guard abs(lastNotifiedDue - timestamp) > 0.5 else { return }
         lastNotifiedDue = timestamp
         defaults.set(timestamp, forKey: Keys.scheduleNotifiedDue)
-        NinjaNotifier.post(
+        post(
+            .schedule,
             identifier: "ninja.schedule.due.\(Int(timestamp))",
             title: "Scheduled clean is due",
-            body: "Your scheduled Smart Scan is ready. Open MacNinja to run it or review the schedule.",
-            destination: .schedule
+            body: "Your scheduled Smart Scan is ready. Open MacNinja to run it or review the schedule."
         )
     }
 
@@ -221,11 +221,11 @@ final class NinjaAttentionCenter: ObservableObject {
             let list = bindings.prefix(4).map { "\($0.port) (\($0.processName))" }.joined(separator: ", ")
             body = bindings.count > 4 ? "\(list), and \(bindings.count - 4) more." : "\(list)."
         }
-        NinjaNotifier.post(
+        post(
+            .ports,
             identifier: "ninja.port.new.\(UUID().uuidString)",
             title: title,
-            body: body,
-            destination: .ports
+            body: body
         )
     }
 
@@ -282,16 +282,36 @@ final class NinjaAttentionCenter: ObservableObject {
     private func notifyNewSecurityItems(_ blocked: [NinjaBlockedApp]) {
         let currentPaths = Set(blocked.map(\.path))
         for app in blocked where !notifiedSecurityPaths.contains(app.path) {
-            NinjaNotifier.post(
+            post(
+                .security,
                 identifier: "ninja.security.\(UUID().uuidString)",
                 title: "App needs security approval",
-                body: "\(app.name) requires approval in System Settings → Privacy & Security → Security.",
-                destination: .security
+                body: "\(app.name) requires approval in System Settings → Privacy & Security → Security."
             )
         }
         if notifiedSecurityPaths != currentPaths {
             notifiedSecurityPaths = currentPaths
             defaults.set(Array(currentPaths), forKey: Keys.notifiedSecurityPaths)
         }
+    }
+
+    // MARK: Notification delivery
+
+    /// Sends a local notification only when the user has left this kind
+    /// enabled in Settings → Notifications. Callers update their detection /
+    /// de-duplication state regardless, so unmuting never replays old events.
+    private func post(
+        _ kind: NinjaNotificationKind,
+        identifier: String,
+        title: String,
+        body: String
+    ) {
+        guard NinjaNotificationKind.isEnabled(kind, defaults: defaults) else { return }
+        NinjaNotifier.post(
+            identifier: identifier,
+            title: title,
+            body: body,
+            destination: kind.destination
+        )
     }
 }

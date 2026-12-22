@@ -14,6 +14,7 @@ struct SettingsView: View {
 
     private enum SettingsTab: String, CaseIterable, Identifiable {
         case general = "General"
+        case notifications = "Notifications"
         case tray = "Tray"
         case cleaning = "Cleaning"
         case about = "Updates"
@@ -22,6 +23,7 @@ struct SettingsView: View {
         var icon: String {
             switch self {
             case .general: return "slider.horizontal.3"
+            case .notifications: return "bell"
             case .tray: return "menubar.rectangle"
             case .cleaning: return "trash"
             case .about: return "arrow.triangle.2.circlepath"
@@ -63,6 +65,7 @@ struct SettingsView: View {
             Group {
                 switch selectedTab {
                 case .general: GeneralSettingsView(permissionPresentation: standalone ? .settingsWindow : .mainWindow)
+                case .notifications: NotificationSettingsView()
                 case .tray: TraySettingsView()
                 case .cleaning: CleaningSettingsView()
                 case .about: AboutSettingsView()
@@ -313,10 +316,10 @@ struct GeneralSettingsView: View {
     }
 }
 
-// MARK: - Tray
+// MARK: - Notifications
 
-struct TraySettingsView: View {
-    @StateObject private var preferences = NinjaTrayCardPreferences()
+struct NotificationSettingsView: View {
+    @StateObject private var preferences = NinjaNotificationPreferences()
     @State private var notificationStatus: UNAuthorizationStatus = .notDetermined
 
     var body: some View {
@@ -329,6 +332,104 @@ struct TraySettingsView: View {
                 notificationRow
             }
 
+            Section("Notification Types") {
+                Text("Choose which alerts MacNinja can send. Changes apply immediately.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                ForEach(NinjaNotificationKind.allCases) { kind in
+                    Toggle(isOn: Binding(
+                        get: { preferences.isEnabled(kind) },
+                        set: { preferences.setEnabled(kind, $0) }
+                    )) {
+                        HStack(spacing: 10) {
+                            Image(systemName: kind.systemImage)
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(Color(ninjaHex: 0x67E8F9))
+                                .frame(width: 22)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(kind.title)
+                                    .font(.system(size: 13, weight: .medium))
+                                Text(kind.detail)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                    .toggleStyle(.switch)
+                    .tint(NinjaTheme.accent)
+                    .accessibilityLabel(Text(kind.title))
+                    .accessibilityIdentifier("settings.notifications.\(kind.rawValue)")
+                }
+            }
+        }
+        .formStyle(.grouped)
+        .scrollContentBackground(.hidden)
+        .onAppear {
+            preferences.reload()
+            refreshNotificationStatus()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            refreshNotificationStatus()
+        }
+    }
+
+    private func refreshNotificationStatus() {
+        Task {
+            notificationStatus = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+        }
+    }
+
+    @ViewBuilder
+    private var notificationRow: some View {
+        switch notificationStatus {
+        case .authorized, .provisional, .ephemeral:
+            Label("Notifications are on", systemImage: "checkmark.circle.fill")
+                .font(.system(size: 12.5, weight: .medium))
+                .foregroundStyle(Color(ninjaHex: 0x34D399))
+                .accessibilityIdentifier("settings.notifications.on")
+        case .denied:
+            HStack {
+                Text("Notifications are off.")
+                    .font(.system(size: 12.5))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button("Open Notification Settings") {
+                    if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension") {
+                        NSWorkspace.shared.open(url)
+                    }
+                }
+                .buttonStyle(.ninjaSecondary)
+                .accessibilityIdentifier("settings.notifications.openSystemSettings")
+            }
+        default:
+            HStack {
+                Text("Notifications are off.")
+                    .font(.system(size: 12.5))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button("Allow notifications") {
+                    Task {
+                        notificationStatus = await NinjaNotifier.requestAuthorization()
+                    }
+                }
+                .buttonStyle(.ninjaSecondary)
+                .accessibilityIdentifier("settings.notifications.allow")
+            }
+        }
+    }
+}
+
+// MARK: - Tray
+
+struct TraySettingsView: View {
+    @StateObject private var preferences = NinjaTrayCardPreferences()
+
+    var body: some View {
+        Form {
             Section("Tray Cards") {
                 Text("Choose which cards appear in the menu-bar tray panel. Changes apply immediately.")
                     .font(.caption)
@@ -380,48 +481,6 @@ struct TraySettingsView: View {
         .formStyle(.grouped)
         .scrollContentBackground(.hidden)
         .onAppear { preferences.reload() }
-        .task {
-            notificationStatus = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
-        }
-    }
-
-    @ViewBuilder
-    private var notificationRow: some View {
-        switch notificationStatus {
-        case .authorized, .provisional, .ephemeral:
-            Label("Notifications are on", systemImage: "checkmark.circle.fill")
-                .font(.system(size: 12.5, weight: .medium))
-                .foregroundStyle(Color(ninjaHex: 0x34D399))
-                .accessibilityIdentifier("settings.tray.notificationsOn")
-        case .denied:
-            HStack {
-                Text("Notifications are off.")
-                    .font(.system(size: 12.5))
-                    .foregroundStyle(.secondary)
-                Spacer()
-                Button("Open Notification Settings") {
-                    if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension") {
-                        NSWorkspace.shared.open(url)
-                    }
-                }
-                .buttonStyle(.ninjaSecondary)
-                .accessibilityIdentifier("settings.tray.notificationSettings")
-            }
-        default:
-            HStack {
-                Text("Notifications are off.")
-                    .font(.system(size: 12.5))
-                    .foregroundStyle(.secondary)
-                Spacer()
-                Button("Allow notifications") {
-                    Task {
-                        notificationStatus = await NinjaNotifier.requestAuthorization()
-                    }
-                }
-                .buttonStyle(.ninjaSecondary)
-                .accessibilityIdentifier("settings.tray.allowNotifications")
-            }
-        }
     }
 }
 
