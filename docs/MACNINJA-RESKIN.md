@@ -261,7 +261,7 @@ Conflict resolution recipes:
 
 1. Merge upstream (above), `xcodegen generate`, build Release for arm64+x86_64.
 2. Run `./scripts/release.sh X.Y.Z` from a clean tree. It bumps `project.yml`, builds universal, signs when `MACNINJA_SIGN_IDENTITY` is set, notarizes when `MACNINJA_NOTARY_PROFILE` is set, uploads the ZIP to `Zacattackjuice/MacNinja-Releases`, and updates `appcast.json`.
-3. Commit and push the version bump to the source repo (`Zacattackjuice/MacNinja`).
+3. The script then commits and pushes the version bump to the source repo (`Zacattackjuice/MacNinja`), tags `vX.Y.Z`, and mirrors the GitHub release there so releases appear on both repositories.
 4. Smoke-test the installed previous build: automatic check finds the new version, `Download & Install` verifies the SHA-256, replaces the app and relaunches.
    Releases are currently ad-hoc signed (no paid Developer ID); keep the first-launch bypass (`right-click → Open` or `xattr -dr com.apple.quarantine`) in the release notes until a Developer ID is available. In-app updates strip quarantine automatically.
 5. Also smoke-test first launch (onboarding), Smart Scan, Uninstaller, Settings appearance, menu-bar monitor, Finder Services → “Uninstall with MacNinja”.

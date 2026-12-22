@@ -8,6 +8,9 @@
 # The source repository is public (Zacattackjuice/MacNinja). This script
 # uploads the ZIP to Zacattackjuice/MacNinja-Releases and updates its
 # appcast.json, which is the feed every installed copy of MacNinja checks.
+# It then commits/pushes the version bump to the source repository, tags the
+# release, and mirrors the GitHub release there so releases are visible on
+# both repos.
 set -euo pipefail
 
 VERSION="${1:-}"
@@ -17,6 +20,7 @@ if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
 fi
 
 RELEASES_REPO="${MACNINJA_RELEASES_REPO:-Zacattackjuice/MacNinja-Releases}"
+SOURCE_REPO="${MACNINJA_SOURCE_REPO:-Zacattackjuice/MacNinja}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
@@ -25,8 +29,10 @@ DERIVED="$ROOT/build/release"
 APP="$DERIVED/Build/Products/Release/MacNinja.app"
 ZIP="$ROOT/build/MacNinja-$VERSION.zip"
 
-if ! git diff --quiet || ! git diff --cached --quiet; then
-  echo "warning: working tree has uncommitted changes; the release will include them." >&2
+if [[ -n "$(git status --porcelain)" ]]; then
+  echo "error: working tree has uncommitted changes; commit them before releasing." >&2
+  git status --short >&2
+  exit 1
 fi
 
 # Bump the marketing version and increment the build number in project.yml,
@@ -155,10 +161,24 @@ PY
   git push -q origin main
 )
 
+# Commit the version bump, tag it, and mirror the release on the source repo
+# so the Releases page is populated there as well as on the release channel.
+echo "publishing source release v$VERSION to $SOURCE_REPO…"
+git add project.yml PureMac.xcodeproj/project.pbxproj
+git -c user.name="MacNinja" -c user.email="releases@macninja.app" \
+  commit -q -m "chore: release $VERSION (build $BUILD)"
+git tag "v$VERSION"
+git push -q origin HEAD
+git push -q origin "refs/tags/v$VERSION"
+gh release create "v$VERSION" "$ZIP" \
+  --repo "$SOURCE_REPO" \
+  --title "MacNinja $VERSION" \
+  --notes "$NOTES"
+
 echo
-echo "released v$VERSION"
+echo "released v$VERSION (build $BUILD)"
 echo "  zip:     $ZIP"
 echo "  sha256:  $SHA"
 echo "  feed:    https://raw.githubusercontent.com/$RELEASES_REPO/main/appcast.json"
-echo
-echo "next: commit the version bump in project.yml and push the source repo."
+echo "  release: https://github.com/$RELEASES_REPO/releases/tag/v$VERSION"
+echo "  source:  https://github.com/$SOURCE_REPO/releases/tag/v$VERSION"
